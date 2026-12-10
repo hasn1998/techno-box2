@@ -1,85 +1,95 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <title>Techno Box | مركز صيانة البلايستيشن</title>
-  <style>
-    :root { --orange:#ff8a00; --dark:#10131b; --panel:#191f2b; --text:#f7f7f7; }
-    * { box-sizing:border-box; }
-    html,body { margin:0; min-height:100%; background:var(--dark); color:var(--text); font-family:Arial,Tahoma,sans-serif; }
-    button { font:inherit; cursor:pointer; }
-    .welcome {
-      min-height:100vh; min-height:100svh; position:relative; display:flex; align-items:center;
-      justify-content:center; text-align:center; padding:24px;
-      background:linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.78)),url("assets/techno-box-shop.jpg") center/cover no-repeat;
-    }
-    .welcome-card { width:min(760px,94vw); padding:30px 22px; background:rgba(9,12,18,.72);
-      border:1px solid rgba(255,255,255,.2); border-radius:22px; backdrop-filter:blur(5px); }
-    .brand { margin:0; font-size:clamp(42px,9vw,82px); font-weight:900; letter-spacing:1px; }
-    .brand span { color:var(--orange); }
-    .tagline { margin:12px 0 26px; font-size:clamp(18px,3vw,26px); }
-    .primary { border:0; border-radius:999px; padding:15px 34px; background:var(--orange); color:#171717;
-      font-weight:800; font-size:19px; box-shadow:0 8px 26px rgba(255,138,0,.28); }
-    .primary:focus-visible,.tile:focus-visible { outline:3px solid white; outline-offset:4px; }
-    .main { display:none; min-height:100vh; padding:28px 18px 50px;
-      background:radial-gradient(circle at top,#273246 0,#10131b 55%); }
-    .main.visible { display:block; }
-    .top { max-width:1050px; margin:0 auto 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    .top .brand { font-size:clamp(32px,6vw,52px); }
-    .top p { margin:5px 0 0; color:#cbd2df; }
-    .grid { max-width:1050px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-    .tile { min-height:150px; text-align:right; color:var(--text); padding:22px; border-radius:18px;
-      background:linear-gradient(145deg,#222c3d,#171d29); border:1px solid #354258; }
-    .tile .symbol { font-size:30px; display:block; margin-bottom:12px; }
-    .tile h2 { margin:0 0 8px; font-size:22px; }
-    .tile p { margin:0; color:#c4ccda; line-height:1.6; }
-    .note { max-width:1050px; margin:24px auto 0; color:#aeb8c8; line-height:1.7; font-size:14px; }
-    .back { border:1px solid #596579; color:white; background:transparent; border-radius:999px; padding:10px 18px; }
-    @media (max-width:520px) { .welcome-card { padding:25px 16px; } .tile { min-height:130px; } }
-  </style>
+<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by TechnoBOX</title>
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <section class="welcome" id="welcome" aria-label="الترحيب">
-    <div class="welcome-card">
-      <h1 class="brand">Techno <span>Box</span></h1>
-      <p class="tagline">مركز صيانة وخدمات البلايستيشن</p>
-      <button class="primary" id="enter">الدخول إلى الموقع</button>
-    </div>
-  </section>
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
 
-  <main class="main" id="main">
-    <header class="top">
-      <div>
-        <h1 class="brand">Techno <span>Box</span></h1>
-        <p>أهلاً بكم في مركزنا</p>
-      </div>
-      <button class="back" id="back">العودة للصورة الرئيسية</button>
-    </header>
-    <section class="grid" aria-label="خدمات المركز">
-      <a class="tile"href="https://gamerhack.github.io/g2all/"style="display:block;text-decoration:none;color:inherit;">
-        <span class="symbol">🛠️💿</span><h2>خدمات بلاي ستيشن </h2><p>الدخول الى خدمات بلاي ستيشن</p></a>
-      <article class="tile"><span class="symbol">🛠️</span><h2>الصيانة</h2><p>صيانة وفحص الأعطال الإلكترونية.</p></article>
-      <article class="tile"><span class="symbol">💿</span><h2>الألعاب والبرامج</h2><p>قسم تعريفي للألعاب والبرامج المتاحة.</p></article>
-      <article class="tile"><span class="symbol">📍</span><h2>تواصل معنا</h2><p>أضف رقم الهاتف والعنوان وروابط التواصل الخاصة بالمحل هنا.</p></article>
-    </section>
-    <p class="note">هذه نسخة واجهة ترحيب مستقلة. لا تحتوي على ملفات استغلال أو حمولات تشغيل؛ يمكن إضافة روابط خدمات المحل المسموح بها بعد تحديدها.</p>
-  </main>
+function onScriptError() {
+    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+}
 
-  <script>
-    const welcome = document.getElementById('welcome');
-    const main = document.getElementById('main');
-    document.getElementById('enter').addEventListener('click', () => {
-      welcome.style.display = 'none';
-      main.classList.add('visible');
-      window.scrollTo(0, 0);
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
+        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
     });
-    document.getElementById('back').addEventListener('click', () => {
-      main.classList.remove('visible');
-      welcome.style.display = 'flex';
-      window.scrollTo(0, 0);
-    });
-  </script>
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+            window.location.replace("cache900.html");
+        } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+            window.location.replace("cachecss.html");
+        } else if (fwNum >= 11.50 && fwNum <= 14.02) {
+            window.location.replace("cacheslopkit.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 9.60) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "900/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 10.00 && fwNum <= 11.02) {
+            var script = document.createElement('script');
+            script.src = "css/main.js";
+            script.onerror = onScriptError;
+            script.onload = function () {
+                setTimeout(function () {
+                    doJb();
+                }, 500);
+            };
+            document.head.appendChild(script);
+        }
+        else if (fwNum == 11.50 || fwNum == 11.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "slopkit/chain_lapse.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 12.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "slopkit/jb.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+    }
+}
+</script>
+<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by TechnoBox</h1>
+<hr>
+<br>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.14... Please Wait</h1>
+<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_HASNMSTO" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_LATTKIA</a>ChendoChap<a href="https://x.com/HASNMSTO_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc</h1>
 </body>
 </html>
